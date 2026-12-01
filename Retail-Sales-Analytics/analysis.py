@@ -1,11 +1,16 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+from pathlib import Path
 
-DATA_FILE = "retail_sales_dataset.csv"  # Extract the .csv.gz file before running.
+DATA_FILE = Path("retail_sales_dataset.csv")
 
 def main() -> None:
-    df = pd.read_csv(DATA_FILE, parse_dates=["Order_Date"])
+    if not DATA_FILE.exists():
+        raise FileNotFoundError(
+            "Dataset not found. Run 'python generate_dataset.py' first."
+        )
 
+    df = pd.read_csv(DATA_FILE, parse_dates=["Order_Date"])
     print("Rows:", len(df))
     print("Missing values:\n", df.isna().sum())
 
