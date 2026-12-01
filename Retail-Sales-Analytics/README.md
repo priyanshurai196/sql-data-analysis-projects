@@ -1,5 +1,9 @@
 # Retail Sales Analytics — Business Performance Analysis
 
+![Retail Sales Analytics dashboard preview](./dashboard_preview.svg)
+
+> **Dashboard note:** This is a static Python/Matplotlib preview generated from the synthetic dataset, not a Power BI `.pbix` report.
+
 A portfolio project demonstrating an end-to-end retail sales analysis workflow with **Excel, SQL, Python and Power BI**.
 
 ## Project Overview
