@@ -1,5 +1,9 @@
 # E-commerce Sales & Operations Analytics
 
+![E-commerce Sales & Operations Dashboard Preview](assets/dashboard_preview.svg)
+
+*Interactive dashboard source: [app.py](app.py). The image below is a static preview; run the app for filters and interactivity.*
+
 An end-to-end Data Analyst portfolio project covering synthetic data generation, data cleaning, SQL business analysis, an interactive Streamlit dashboard, and a Power BI-ready model.
 
 > **Dataset notice:** All orders, customers, revenue, costs, ratings and operational measures are generated synthetic data. They do not describe a real retailer.
