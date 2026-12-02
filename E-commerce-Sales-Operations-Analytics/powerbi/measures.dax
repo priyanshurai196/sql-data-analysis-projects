@@ -1,0 +1,49 @@
+-- Create a Calendar table and mark it as the Date table.
+-- Relationship: Calendar[Date] (1) -> orders_cleaned[order_date] (*)
+
+Total Orders = DISTINCTCOUNT(orders_cleaned[order_id])
+
+Net Revenue = SUM(orders_cleaned[net_sales])
+
+Gross Sales = SUM(orders_cleaned[gross_sales])
+
+Discount Amount = SUM(orders_cleaned[discount_amount])
+
+Total Profit = SUM(orders_cleaned[profit])
+
+Profit Margin % = DIVIDE([Total Profit], [Net Revenue], 0)
+
+Average Order Value = DIVIDE([Net Revenue], [Total Orders], 0)
+
+Units Sold = SUM(orders_cleaned[quantity])
+
+Delivered Orders =
+CALCULATE([Total Orders], orders_cleaned[delivery_status] = "Delivered")
+
+Returned Orders =
+CALCULATE([Total Orders], orders_cleaned[delivery_status] = "Returned")
+
+Cancelled Orders =
+CALCULATE([Total Orders], orders_cleaned[delivery_status] = "Cancelled")
+
+Return Rate % = DIVIDE([Returned Orders], [Total Orders], 0)
+
+Cancellation Rate % = DIVIDE([Cancelled Orders], [Total Orders], 0)
+
+On-Time Delivered Orders =
+CALCULATE([Total Orders], orders_cleaned[on_time_delivery] = TRUE())
+
+On-Time Delivery % = DIVIDE([On-Time Delivered Orders], [Delivered Orders], 0)
+
+Average Shipping Days =
+CALCULATE(AVERAGE(orders_cleaned[shipping_days]), orders_cleaned[delivery_status] = "Delivered")
+
+Revenue LY =
+CALCULATE([Net Revenue], SAMEPERIODLASTYEAR('Calendar'[Date]))
+
+Revenue YoY % = DIVIDE([Net Revenue] - [Revenue LY], [Revenue LY], 0)
+
+Profit LY =
+CALCULATE([Total Profit], SAMEPERIODLASTYEAR('Calendar'[Date]))
+
+Profit YoY % = DIVIDE([Total Profit] - [Profit LY], [Profit LY], 0)
